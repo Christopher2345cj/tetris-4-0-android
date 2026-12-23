@@ -1,0 +1,329 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080b16;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    text-align: center;
+}
+
+/* ENCABEZADO */
+
+header {
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 42px;
+    letter-spacing: 5px;
+    color: #00e5ff;
+    text-shadow: 0 0 15px #00e5ff;
+}
+
+header span {
+    color: #a855f7;
+}
+
+header p {
+    color: #888;
+    letter-spacing: 5px;
+    margin-top: 8px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+/* PANELES */
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 180px;
+}
+
+.card {
+    background: #121a2b;
+    border: 1px solid #263b5b;
+    border-radius: 12px;
+    padding: 18px 10px;
+    box-shadow: 0 0 12px #00e5ff15;
+}
+
+.card h2 {
+    font-size: 13px;
+    color: #00e5ff;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+#score,
+#best,
+#level,
+#lines {
+    color: #a855f7;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* PRÓXIMA PIEZA */
+
+#next {
+    background: #080b16;
+    border-radius: 8px;
+    max-width: 100%;
+}
+
+/* TABLERO */
+
+.board-container {
+    position: relative;
+    border: 3px solid #00e5ff;
+    border-radius: 5px;
+    box-shadow:
+        0 0 12px #00e5ff,
+        0 0 30px #00e5ff55;
+    overflow: hidden;
+}
+
+#tetris {
+    display: block;
+    background: #080b16;
+    max-width: 100%;
+    height: auto;
+}
+
+/* BOTONES */
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 7px;
+    background: #00e5ff;
+    color: #080b16;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #a855f7;
+    color: white;
+    transform: scale(1.04);
+}
+
+button:active {
+    transform: scale(0.92);
+}
+
+#restartBtn {
+    background: #a855f7;
+    color: white;
+}
+
+#soundBtn,
+#musicBtn {
+    background: #263b5b;
+    color: white;
+}
+
+/* MENÚ */
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: #080b16ee;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 25px;
+    z-index: 2;
+    animation: appear 0.4s ease;
+}
+
+.overlay h2 {
+    color: #00e5ff;
+    font-size: 30px;
+    animation: neon 2s infinite alternate;
+}
+
+.overlay p {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.overlay label {
+    color: #00e5ff;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.overlay button {
+    max-width: 190px;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+#menuBtn {
+    background: #263b5b;
+    color: white;
+}
+
+#difficulty {
+    width: 190px;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #00e5ff;
+    background: #121a2b;
+    color: white;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes neon {
+    from {
+        text-shadow: 0 0 5px #00e5ff;
+    }
+
+    to {
+        text-shadow:
+            0 0 15px #00e5ff,
+            0 0 30px #a855f7;
+    }
+}
+
+/* RÉCORDS */
+
+#leaderboard {
+    text-align: left;
+    padding-left: 25px;
+}
+
+#leaderboard li {
+    padding: 5px;
+    color: #d5d5d5;
+    font-size: 13px;
+}
+
+/* CONTROLES MÓVILES */
+
+.mobile-controls {
+    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 350px;
+    margin: 20px auto;
+}
+
+.mobile-controls button {
+    width: 65px;
+    height: 55px;
+    font-size: 20px;
+    touch-action: none;
+}
+
+#hardDropBtn {
+    width: 150px;
+    font-size: 12px;
+    background: #a855f7;
+    color: white;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    color: #666;
+    padding: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+footer p {
+    margin: 8px;
+}
+
+/* DISEÑO RESPONSIVE */
+
+@media (max-width: 750px) {
+
+    .game-container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .board-container {
+        order: -1;
+    }
+
+    .panel {
+        width: 145px;
+    }
+
+    .instructions {
+        display: none;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .panel {
+        width: 125px;
+    }
+
+    .board-container {
+        max-width: 90vw;
+    }
+
+    #tetris {
+        width: 100%;
+        height: auto;
+    }
+}
